@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/
+work/
+*.pth
+*.pt
+*.npy
+*.npz
+*.nii
+*.nii.gz
+*.h5
