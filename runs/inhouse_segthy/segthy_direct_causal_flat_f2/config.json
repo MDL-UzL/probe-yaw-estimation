@@ -1,0 +1,42 @@
+{
+ "ds": "segthy",
+ "method": "direct",
+ "fold": 2,
+ "window": "causal",
+ "label": "rel",
+ "head": "flat",
+ "lr": 0.001,
+ "iters": 5000,
+ "bs": 32,
+ "val_every": 500,
+ "gpu": 4,
+ "seed": 0,
+ "name": "segthy_direct_causal_rel_flat_f2",
+ "train_subjects": [
+  0,
+  1,
+  2,
+  4,
+  5,
+  6,
+  7,
+  11,
+  12,
+  13,
+  15
+ ],
+ "val_subjects": [
+  9,
+  10
+ ],
+ "test_subjects": [
+  3,
+  8,
+  14
+ ],
+ "seq": 20,
+ "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+ "best_iter": 5000,
+ "best_val_mae": 24.666165899065206,
+ "train_sec": 318.1
+}

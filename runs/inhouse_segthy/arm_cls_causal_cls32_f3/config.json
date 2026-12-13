@@ -1,0 +1,48 @@
+{
+ "ds": "arm",
+ "method": "cls",
+ "fold": 3,
+ "window": "causal",
+ "label": "rel",
+ "head": "paper",
+ "lr": 0.001,
+ "iters": 5000,
+ "bs": 32,
+ "val_every": 500,
+ "gpu": 2,
+ "seed": 0,
+ "name": "arm_cls_causal_rel_paper_cls32_f3",
+ "seq": 20,
+ "n_cls": 32,
+ "train_subjects": [
+  3,
+  5,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  18,
+  19,
+  20
+ ],
+ "val_subjects": [
+  2,
+  4,
+  17
+ ],
+ "test_subjects": [
+  0,
+  1,
+  6,
+  16
+ ],
+ "gpu_name": "Quadro P6000",
+ "best_iter": 5000,
+ "best_val_mae": 16.583748059762748,
+ "train_sec": 932.1
+}

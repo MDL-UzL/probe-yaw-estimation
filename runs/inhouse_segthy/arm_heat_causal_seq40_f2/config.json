@@ -1,0 +1,48 @@
+{
+ "ds": "arm",
+ "method": "heat",
+ "fold": 2,
+ "window": "causal",
+ "label": "rel",
+ "head": "paper",
+ "lr": 0.01,
+ "iters": 5000,
+ "bs": 32,
+ "val_every": 500,
+ "gpu": 5,
+ "seed": 0,
+ "name": "arm_heat_causal_rel_paper_seq40_f2",
+ "seq": 40,
+ "n_cls": 16,
+ "train_subjects": [
+  0,
+  1,
+  2,
+  4,
+  6,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  19
+ ],
+ "val_subjects": [
+  7,
+  8,
+  9
+ ],
+ "test_subjects": [
+  3,
+  5,
+  18,
+  20
+ ],
+ "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+ "best_iter": 5000,
+ "best_val_mae": 4.77736299645667,
+ "train_sec": 1313.9
+}

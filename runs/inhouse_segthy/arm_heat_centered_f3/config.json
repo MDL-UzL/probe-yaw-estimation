@@ -1,0 +1,47 @@
+{
+ "ds": "arm",
+ "method": "heat",
+ "fold": 3,
+ "window": "centered",
+ "label": "rel",
+ "head": "paper",
+ "lr": 0.01,
+ "iters": 5000,
+ "bs": 32,
+ "val_every": 500,
+ "gpu": 6,
+ "seed": 0,
+ "name": "arm_heat_centered_rel_paper_f3",
+ "train_subjects": [
+  3,
+  5,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  18,
+  19,
+  20
+ ],
+ "val_subjects": [
+  2,
+  4,
+  17
+ ],
+ "test_subjects": [
+  0,
+  1,
+  6,
+  16
+ ],
+ "seq": 20,
+ "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+ "best_iter": 5000,
+ "best_val_mae": 5.8644770392797945,
+ "train_sec": 547.1
+}

@@ -1,0 +1,48 @@
+{
+ "ds": "arm",
+ "method": "cls",
+ "fold": 3,
+ "window": "causal",
+ "label": "rel",
+ "head": "paper",
+ "lr": 0.001,
+ "iters": 5000,
+ "bs": 32,
+ "val_every": 500,
+ "gpu": 6,
+ "seed": 0,
+ "name": "arm_cls_causal_rel_paper_cls4_f3",
+ "seq": 20,
+ "n_cls": 4,
+ "train_subjects": [
+  3,
+  5,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  18,
+  19,
+  20
+ ],
+ "val_subjects": [
+  2,
+  4,
+  17
+ ],
+ "test_subjects": [
+  0,
+  1,
+  6,
+  16
+ ],
+ "gpu_name": "NVIDIA GeForce RTX 2080 Ti",
+ "best_iter": 3500,
+ "best_val_mae": 12.626671561621185,
+ "train_sec": 543.2
+}

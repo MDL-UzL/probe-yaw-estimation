@@ -1,0 +1,47 @@
+{
+ "ds": "arm",
+ "method": "heat",
+ "fold": 0,
+ "window": "causal",
+ "label": "rel",
+ "head": "paper",
+ "lr": 0.01,
+ "iters": 5000,
+ "bs": 32,
+ "val_every": 500,
+ "gpu": 2,
+ "seed": 0,
+ "name": "arm_heat_causal_rel_paper_f0",
+ "train_subjects": [
+  0,
+  1,
+  2,
+  3,
+  5,
+  6,
+  9,
+  11,
+  13,
+  16,
+  17,
+  19,
+  20
+ ],
+ "val_subjects": [
+  14,
+  15,
+  18
+ ],
+ "test_subjects": [
+  4,
+  7,
+  8,
+  10,
+  12
+ ],
+ "seq": 20,
+ "gpu_name": "Quadro P6000",
+ "best_iter": 5000,
+ "best_val_mae": 6.593705601560741,
+ "train_sec": 2192.1
+}

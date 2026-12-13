@@ -42,6 +42,14 @@ inhouse/
   data_rotation.pth                                created by scripts/data/prepare_inhouse.py
 ```
 
+Data sources:
+
+| Dataset | Source | License |
+|---|---|---|
+| TUS-REC2024 | Zenodo 10.5281/zenodo.11178509, 10.5281/zenodo.11180795, 10.5281/zenodo.12979481 | CC BY-NC-SA 4.0 |
+| SegThy | Kroenke et al., PLoS One 17(7):e0268550, 2022 (https://www.cs.cit.tum.de/camp/publications/segthy-dataset/); subset with manual annotations of thyroid, carotid artery and jugular vein | CC BY |
+| Forearm (in-house) | tracked sweeps of 21 volunteers | not publicly available |
+
 The in-house forearm dataset cannot be shared; the TUS-REC2024 and SegThy experiments can be reproduced with public data.
 
 ## Ground truth
@@ -105,6 +113,9 @@ python scripts/paper/tables.py
 python scripts/paper/fig_ablation.py
 python scripts/paper/fig_tusrec.py
 python scripts/paper/fig_guidance.py 0
+python scripts/paper/stats.py                                # per-subject errors, bootstrap CIs, Wilcoxon tests
+python scripts/paper/gt_uncertainty.py                       # uncertainty of the anatomical axis
+python scripts/paper/guidance_window.py                      # cumulative vs. sliding-window guidance, step test
 ```
 
 | Paper | Script |
@@ -113,8 +124,25 @@ python scripts/paper/fig_guidance.py 0
 | Table 2 (correction, FOV) | `scripts/paper/tables.py` (`tab_correction`) |
 | Ablations (window length, number of classes) | `scripts/paper/fig_ablation.py` |
 | TUS-REC2024 figure | `scripts/paper/fig_tusrec.py` |
-| Guidance figure | `scripts/paper/fig_guidance.py` |
+| Guidance figure (Fig. 2) | `scripts/paper/fig_guidance.py` |
+| Confidence intervals and paired tests | `scripts/paper/stats.py` |
+| Ground-truth uncertainty (anatomical axis) | `scripts/paper/gt_uncertainty.py` |
+| Guidance smoothing (cumulative mean vs. sliding window) | `scripts/paper/guidance_window.py` |
+| Tilt and rocking in TUS-REC2024 | `scripts/tusrec/05_tilt_rock_stats.py` |
 | Run times | `runtime.json` of each run (angle estimation) |
+
+## Run configurations and training logs
+
+`runs/` contains `config.json` (hyper-parameters, subject split, selected iteration), `train_log.csv` (training loss and
+inner-validation error every 500 iterations) and `runtime.json` of every cross-validation run used in the paper, named as
+in the commands above. The configurations were written by an earlier version of the training scripts and may contain
+additional fields; `runs/RUN_NAMES.csv` lists the original run names. Model weights are not included.
+
+## Model weights
+
+Weights of the models trained on public data (TUS-REC2024: 30 yaw models; SegThy: 60 yaw models and 5 segmentation
+models) are available at [LINK TO BE ADDED], with loading instructions and checksums. Models trained on the in-house
+forearm data are not released.
 
 ## Repository structure
 
@@ -127,6 +155,7 @@ yawest/correction.py      reconstruction with validity weighting, re-slicing, ev
 yawest/metrics.py         per-run metrics and baselines
 yawest/recon/             differentiable voxelisation and plane extraction (see NOTICE.md)
 scripts/                  data preparation, training/evaluation, tables and figures
+runs/                     configurations and training logs of the reported runs
 ```
 
 ## License
